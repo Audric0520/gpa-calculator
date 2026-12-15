@@ -6,18 +6,27 @@
     <title>GPA - Grade Point App</title>
 </head>
 <body>
-    <h1>Hello, World!</h1>
+    <h1 id="firstText">Add Numebr!</h1>
     <form>
         <div>
-            <label for="grade1">1st Grade: </label>
+            <label for="grade1">1st Num: </label>
             <input type="number" id="grade1">
         </div>
+
         <br>
         <div>
-            <label for="grade2">2nd Grade: </label>
+            <label for="grade2">2nd Num: </label>
             <input type="number" id="grade2">
         </div>
-
+        <br>
+        <button type ="button" id ="mySubmit">Submit</button>
+        <button type ="reset" id = "reset">Clear</button>
     </form>
+
+    <h2>
+        Sum: <span id="sum"></span>
+    </h2>
+
+    <script src="script.js"></script>
 </body>
 </html>
