@@ -25,8 +25,8 @@ console.log(names)
 */
 let firstGrade,secondGrade;
 document.getElementById("mySubmit").onclick = function(){
-     firstGrade = document.getElementById("grade1").valueAsNumber;
-     secondGrade = document.getElementById("grade2").valueAsNumber;
+     firstGrade = document.getElementById("numUnits").valueAsNumber;
+     secondGrade = document.getElementById("percentGrade").valueAsNumber;
      let sum = firstGrade + secondGrade;
      console.log(sum)
      document.getElementById("sum").textContent = sum;
