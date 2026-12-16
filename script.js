@@ -23,11 +23,26 @@ let names = ["John","Ken","James"];
 signup("Mark")
 console.log(names)
 */
-let firstGrade,secondGrade;
+function showInputs(){
+    document.getElementById("inputSub").textContent = subjectName;
+    document.getElementById("inputGrade").textContent = numUnits;
+    document.getElementById("inputGPA").textContent = percentGrade;
+}
+
+let subjectName, numUnits, percentGrade;
+
 document.getElementById("mySubmit").onclick = function(){
-     firstGrade = document.getElementById("grade1").valueAsNumber;
-     secondGrade = document.getElementById("grade2").valueAsNumber;
-     let sum = firstGrade + secondGrade;
-     console.log(sum)
+    subjectName = document.getElementById("subName1").value;
+    numUnits = document.getElementById("numUnits").valueAsNumber;
+    percentGrade = document.getElementById("percentGrade").valueAsNumber;
+    showInputs();
+     let sum = numUnits + percentGrade;
      document.getElementById("sum").textContent = sum;
+     
+}
+
+document.getElementById("myReset").onclick = function(){
+    document.getElementById("inputSub").textContent = "";
+    document.getElementById("inputGrade").textContent = "";
+    document.getElementById("inputGPA").textContent = "";
 }

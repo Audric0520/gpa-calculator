@@ -8,21 +8,37 @@
 <body>
     <h1 id="firstText">Add Numebr!</h1>
     <form>
-        <div>
-            <label for="grade1">1st Num: </label>
-            <input type="number" id="grade1">
-        </div>
+        <span>
+            <label for="subName1">Subject Name: </label>
+            <input type="text" id="subName1">
+        </span>
 
-        <br>
-        <div>
-            <label for="grade2">2nd Num: </label>
-            <input type="number" id="grade2">
-        </div>
+        <span>
+            <label for="numUnits">Num Of Units: </label>
+            <input type="number" id="numUnits">
+        </span>
+
+        <span>
+            <label for="percentGrade">Percentage Grade(in 2 decimals): </label>
+            <input type="number" id="percentGrade">
+        </span>
+
         <br>
         <button type ="button" id ="mySubmit">Submit</button>
-        <button type ="reset" id = "reset">Clear</button>
+        <button type ="reset" id = "myReset">Clear</button>
     </form>
-
+    <table bgcolor="black" width="450">
+        <tr bgcolor="grey">
+            <th width="150">Subject Name</th>
+            <th width="150">Percentage Grade</th>
+            <th width="150">GPA</th>
+        </tr>
+        <tr bgcolor="lightblue" height="30">
+            <td id="inputSub"></td>
+            <td id="inputGrade"></td>
+            <td id="inputGPA"></td>  <!-- Currenly as Units(TO CHANGE)-->
+        </tr>
+    </table>
     <h2>
         Sum: <span id="sum"></span>
     </h2>
