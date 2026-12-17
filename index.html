@@ -20,7 +20,7 @@
 
         <span>
             <label for="percentGrade">Percentage Grade(in 2 decimals): </label>
-            <input type="number" id="percentGrade">
+            <input type="number" id="percentGrade" step="0.01">
         </span>
 
         <br>
@@ -36,13 +36,12 @@
         <tr bgcolor="lightblue" height="30">
             <td id="inputSub"></td>
             <td id="inputGrade"></td>
-            <td id="inputGPA"></td>  <!-- Currenly as Units(TO CHANGE)-->
+            <td id="calculatedGPA"></td> 
         </tr>
     </table>
     <h2>
-        Sum: <span id="sum"></span>
+        Percent Grade in GPA: <span id="translated"></span>
     </h2>
-
     <script src="script.js"></script>
 </body>
 </html>
