@@ -1,10 +1,3 @@
-function showInputs(){
-    document.getElementById("inputSub").textContent = subjectName;
-    document.getElementById("inputGrade").textContent = percentGrade;
-    document.getElementById("calculatedGPA").textContent = gpaGrade;
-        Number.isFinite(percentGrade) ? percentGrade.toFixed(2) : "";
-}
-
 function getGPASubj(percentGrade){
     let gpaGrade;
     if (percentGrade >= 96) {
@@ -49,25 +42,102 @@ function getOverallGPA(gpaGrade,numUnits){ //TODO currently only calculates for 
     return gpaGrade / numUnits;
 }
 
-let subjectName, numUnits, percentGrade;
-let gpaGrade, unitsTimesGPA, overallGPA;
-let totalUnits;
-
-document.getElementById("mySubmit").onclick = function(){
-    subjectName = document.getElementById("subName1").value;
-    numUnits = document.getElementById("numUnits").valueAsNumber;
-    percentGrade = document.getElementById("percentGrade").valueAsNumber;
-    gpaGrade = getGPASubj(percentGrade);
-    unitsTimesGPA = unitsTimesGPAs(gpaGrade,numUnits);
-    totalUnits = getTotalUnits(numUnits);
-    overallGPA = getOverallGPA(unitsTimesGPA,totalUnits);
-    showInputs();
-    document.getElementById("translated").textContent = overallGPA.toFixed(2);
+function createFormRows(container,numOfGrades){
+    for (let i = 1; i <= numOfGrades; i++) {
+        const row = document.createElement("div");
+        row.appendChild(createSubNameInput(i));
+        row.appendChild(createNumOfUnitsInput(i));
+        row.appendChild(createPercentGradeInput(i));
+        container.appendChild(row);
+    }
 }
 
-document.getElementById("myReset").onclick = function(){
-    document.getElementById("inputSub").textContent = "";
-    document.getElementById("inputGrade").textContent = "";
-    document.getElementById("calculatedGPA").textContent = "";
-    document.getElementById("translated").textContent = "";
+function createSubNameInput(number){
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = "SubName" + number;
+    input.placeholder = "Subject Name " + number;
+    return input;
 }
+function createNumOfUnitsInput(number){
+    const input = document.createElement("input");
+    input.type = "number";
+    input.id = "NumOfUnits" + number;
+    input.placeholder = "Number of Units " + number;
+    return input;
+}
+function createPercentGradeInput(number){
+    const input = document.createElement("input");
+    input.type = "number";
+    input.id = "PercentGrade" + number;
+    input.placeholder = "Percent Grade " + number;
+    return input;
+}
+
+function createCell(text) {
+    const td = document.createElement("td");
+    td.textContent = text;
+    return td;
+}
+
+function createRow(values, backgroundColor = "grey") {
+    const tr = document.createElement("tr");
+    tr.style.backgroundColor = backgroundColor;
+    values.forEach(value => tr.appendChild(createCell(value)));
+    return tr;
+}
+
+function createHeaderRow() {
+    return createRow(["Subject Name", "Number Of Units", "Percentage Grade"]);
+}
+
+function createDataRow(i) {
+    return createRow([
+        document.getElementById("SubName" + i).value,
+        document.getElementById("NumOfUnits" + i).value,
+        document.getElementById("PercentGrade" + i).value
+    ]);
+}
+
+function createTableElement() {
+    const table = document.createElement("table");
+    table.style.backgroundColor = "blue";
+    table.style.width = "400px";
+    table.style.height = "100px";
+    return table;
+}
+
+function createDisplayTable(container, number) {
+    container.innerHTML = "";
+
+    const table = createTableElement();
+    table.appendChild(createHeaderRow());
+
+    for (let i = 1; i <= number; i++) {
+        table.appendChild(createDataRow(i));
+    }
+
+    container.appendChild(table);
+}
+
+
+document.getElementById("countForm").addEventListener("submit", function (e){
+    e.preventDefault();
+
+    const numOfGrades = document.getElementById("count").valueAsNumber;
+    const container = document.getElementById("inputs");
+    container.innerHTML = ""; 
+
+    createFormRows(container,numOfGrades);
+    
+    const submitButton = document.createElement("button");
+    submitButton.type="button";
+    submitButton.textContent = "Submit";
+    submitButton.id="calcBTN";
+
+    submitButton.onclick = function(){
+    createDisplayTable(document.getElementById("displayTable"),numOfGrades);
+    }
+
+    container.appendChild(submitButton);
+});
