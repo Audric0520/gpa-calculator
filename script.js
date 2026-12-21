@@ -81,6 +81,16 @@ function createPercentGradeInput(number){
     return input;
 }
 
+function createDisplayTable(table, number){
+    const tableRow = document.createElement("tr");
+    tableRow.style.backgroundColor = "grey";
+
+    const td = document.createElement("td");
+    td.textContent = "Testy";
+
+    tableRow.appendChild(td);
+    return tableRow;
+}
 let subjectName, numUnits, percentGrade;
 let gpaGrade, unitsTimesGPA, overallGPA;
 let totalUnits;
@@ -117,5 +127,11 @@ document.getElementById("countForm").addEventListener("submit", function (e){
     button.type="button";
     button.textContent = "Submit";
     button.id="calcBTN";
+
+    button.onclick = function(){
+    const table = document.getElementById("table");
+    table.appendChild(createDisplayTable(table,10));
+    }
+    
     container.appendChild(button);
 });
