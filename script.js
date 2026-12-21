@@ -71,3 +71,25 @@ document.getElementById("myReset").onclick = function(){
     document.getElementById("calculatedGPA").textContent = "";
     document.getElementById("translated").textContent = "";
 }
+
+document.getElementById("countForm").addEventListener("submit", function (e){
+    e.preventDefault();
+
+    const count = document.getElementById("count").valueAsNumber;
+    const container = document.getElementById("inputs");
+    container.innerHTML = ""; 
+
+    for (let i = 1; i <= count; i++) {
+        const input = document.createElement("input");
+        input.type = "number";
+        input.id = "grade" + i;
+        input.placeholder = "Grade " + i;
+        container.appendChild(input);
+        container.appendChild(document.createElement("br"));
+    }
+    const button = document.createElement("button");
+    button.type="button";
+    button.textContent = "Submit";
+    button.id="calcBTN";
+    container.appendChild(button);
+});
