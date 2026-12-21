@@ -82,14 +82,49 @@ function createPercentGradeInput(number){
 }
 
 function createDisplayTable(table, number){
-    const tableRow = document.createElement("tr");
-    tableRow.style.backgroundColor = "grey";
+    table.innerHTML = "";
 
-    const td = document.createElement("td");
-    td.textContent = "Testy";
+    const wholeTable = document.createElement("table");
+    wholeTable.style.backgroundColor = "blue";
+    wholeTable.style.width = "400px";
+    wholeTable.style.height = "100px";
 
-    tableRow.appendChild(td);
-    return tableRow;
+    const tableRowHeader = document.createElement("tr");
+    tableRowHeader.style.backgroundColor = "grey";
+
+    const subNameHeader = document.createElement("td");
+    subNameHeader.textContent = "Subject Name";
+
+    const numOfUnitsHeader = document.createElement("td");
+    numOfUnitsHeader.textContent = "Number Of Units";
+
+    const percentGradeHeader = document.createElement("td");
+    percentGradeHeader.textContent = "Percentage Grade";
+
+    tableRowHeader.appendChild(subNameHeader);
+    tableRowHeader.appendChild(numOfUnitsHeader);
+    tableRowHeader.appendChild(percentGradeHeader);
+    wholeTable.appendChild(tableRowHeader);
+
+    for(let i = 1; i <= number;i++){
+    const tableRowData = document.createElement("tr");
+    tableRowData.style.backgroundColor = "grey";
+
+    const subNameTD = document.createElement("td");
+    subNameTD.textContent = document.getElementById("SubName"+i).value;
+
+    const numOfUnitsTD = document.createElement("td");
+    numOfUnitsTD.textContent = document.getElementById("NumOfUnits"+i).value;
+
+    const percentGradeTD = document.createElement("td");
+    percentGradeTD.textContent = document.getElementById("PercentGrade"+i).value;
+
+    tableRowData.appendChild(subNameTD);
+    tableRowData.appendChild(numOfUnitsTD);
+    tableRowData.appendChild(percentGradeTD);
+    wholeTable.appendChild(tableRowData);
+    }
+    table.appendChild(wholeTable);
 }
 let subjectName, numUnits, percentGrade;
 let gpaGrade, unitsTimesGPA, overallGPA;
@@ -123,15 +158,14 @@ document.getElementById("countForm").addEventListener("submit", function (e){
 
     createFormRows(container,numOfGrades);
     
-    const button = document.createElement("button");
-    button.type="button";
-    button.textContent = "Submit";
-    button.id="calcBTN";
+    const submitButton = document.createElement("button");
+    submitButton.type="button";
+    submitButton.textContent = "Submit";
+    submitButton.id="calcBTN";
 
-    button.onclick = function(){
-    const table = document.getElementById("table");
-    table.appendChild(createDisplayTable(table,10));
+    submitButton.onclick = function(){
+    createDisplayTable(document.getElementById("displayTable"),numOfGrades);
     }
-    
-    container.appendChild(button);
+
+    container.appendChild(submitButton);
 });
