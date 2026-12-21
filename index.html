@@ -6,27 +6,8 @@
     <title>GPA - Grade Point App</title>
 </head>
 <body>
-    <h1 id="firstText">Add Numebr!</h1>
-    <form>
-        <span>
-            <label for="subName1">Subject Name: </label>
-            <input type="text" id="subName1">
-        </span>
+    <h1 id="firstText">GPA Calculator</h1>
 
-        <span>
-            <label for="numUnits">Num Of Units: </label>
-            <input type="number" id="numUnits" min="1">
-        </span>
-
-        <span>
-            <label for="percentGrade">Percentage Grade(in 2 decimals): </label>
-            <input type="number" id="percentGrade" step="0.01">
-        </span>
-
-        <br>
-        <button type ="button" id ="mySubmit">Submit</button>
-        <button type ="reset" id = "myReset">Clear</button>
-    </form>
 
     <form id="countForm">
         <label for="count">How Many Subject? </label>
@@ -37,21 +18,7 @@
     <div id="inputs"></div>
     <div id="displayTable"></div>
 
-    <table bgcolor="black" width="450">
-        <tr bgcolor="grey">
-            <th width="150">Subject Name</th>
-            <th width="150">Percentage Grade</th>
-            <th width="150">GPA</th>
-        </tr>
-        <tr bgcolor="lightblue" height="30">
-            <td id="inputSub"></td>
-            <td id="inputGrade"></td>
-            <td id="calculatedGPA"></td> 
-        </tr>
-    </table>
-    <h2>
-        Percent Grade in GPA: <span id="translated"></span>
-    </h2>
+
     <script src="script.js"></script>
 </body>
 </html>

@@ -1,10 +1,3 @@
-function showInputs(){
-    document.getElementById("inputSub").textContent = subjectName;
-    document.getElementById("inputGrade").textContent = percentGrade;
-    document.getElementById("calculatedGPA").textContent = gpaGrade;
-        Number.isFinite(percentGrade) ? percentGrade.toFixed(2) : "";
-}
-
 function getGPASubj(percentGrade){
     let gpaGrade;
     if (percentGrade >= 96) {
@@ -81,73 +74,52 @@ function createPercentGradeInput(number){
     return input;
 }
 
-function createDisplayTable(table, number){
-    table.innerHTML = "";
+function createCell(text) {
+    const td = document.createElement("td");
+    td.textContent = text;
+    return td;
+}
 
-    const wholeTable = document.createElement("table");
-    wholeTable.style.backgroundColor = "blue";
-    wholeTable.style.width = "400px";
-    wholeTable.style.height = "100px";
+function createRow(values, backgroundColor = "grey") {
+    const tr = document.createElement("tr");
+    tr.style.backgroundColor = backgroundColor;
+    values.forEach(value => tr.appendChild(createCell(value)));
+    return tr;
+}
 
-    const tableRowHeader = document.createElement("tr");
-    tableRowHeader.style.backgroundColor = "grey";
+function createHeaderRow() {
+    return createRow(["Subject Name", "Number Of Units", "Percentage Grade"]);
+}
 
-    const subNameHeader = document.createElement("td");
-    subNameHeader.textContent = "Subject Name";
+function createDataRow(i) {
+    return createRow([
+        document.getElementById("SubName" + i).value,
+        document.getElementById("NumOfUnits" + i).value,
+        document.getElementById("PercentGrade" + i).value
+    ]);
+}
 
-    const numOfUnitsHeader = document.createElement("td");
-    numOfUnitsHeader.textContent = "Number Of Units";
+function createTableElement() {
+    const table = document.createElement("table");
+    table.style.backgroundColor = "blue";
+    table.style.width = "400px";
+    table.style.height = "100px";
+    return table;
+}
 
-    const percentGradeHeader = document.createElement("td");
-    percentGradeHeader.textContent = "Percentage Grade";
+function createDisplayTable(container, number) {
+    container.innerHTML = "";
 
-    tableRowHeader.appendChild(subNameHeader);
-    tableRowHeader.appendChild(numOfUnitsHeader);
-    tableRowHeader.appendChild(percentGradeHeader);
-    wholeTable.appendChild(tableRowHeader);
+    const table = createTableElement();
+    table.appendChild(createHeaderRow());
 
-    for(let i = 1; i <= number;i++){
-    const tableRowData = document.createElement("tr");
-    tableRowData.style.backgroundColor = "grey";
-
-    const subNameTD = document.createElement("td");
-    subNameTD.textContent = document.getElementById("SubName"+i).value;
-
-    const numOfUnitsTD = document.createElement("td");
-    numOfUnitsTD.textContent = document.getElementById("NumOfUnits"+i).value;
-
-    const percentGradeTD = document.createElement("td");
-    percentGradeTD.textContent = document.getElementById("PercentGrade"+i).value;
-
-    tableRowData.appendChild(subNameTD);
-    tableRowData.appendChild(numOfUnitsTD);
-    tableRowData.appendChild(percentGradeTD);
-    wholeTable.appendChild(tableRowData);
+    for (let i = 1; i <= number; i++) {
+        table.appendChild(createDataRow(i));
     }
-    table.appendChild(wholeTable);
-}
-let subjectName, numUnits, percentGrade;
-let gpaGrade, unitsTimesGPA, overallGPA;
-let totalUnits;
 
-document.getElementById("mySubmit").onclick = function(){
-    subjectName = document.getElementById("subName1").value;
-    numUnits = document.getElementById("numUnits").valueAsNumber;
-    percentGrade = document.getElementById("percentGrade").valueAsNumber;
-    gpaGrade = getGPASubj(percentGrade);
-    unitsTimesGPA = unitsTimesGPAs(gpaGrade,numUnits);
-    totalUnits = getTotalUnits(numUnits);
-    overallGPA = getOverallGPA(unitsTimesGPA,totalUnits);
-    showInputs();
-    document.getElementById("translated").textContent = overallGPA.toFixed(2);
+    container.appendChild(table);
 }
 
-document.getElementById("myReset").onclick = function(){
-    document.getElementById("inputSub").textContent = "";
-    document.getElementById("inputGrade").textContent = "";
-    document.getElementById("calculatedGPA").textContent = "";
-    document.getElementById("translated").textContent = "";
-}
 
 document.getElementById("countForm").addEventListener("submit", function (e){
     e.preventDefault();
