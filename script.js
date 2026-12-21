@@ -49,6 +49,38 @@ function getOverallGPA(gpaGrade,numUnits){ //TODO currently only calculates for 
     return gpaGrade / numUnits;
 }
 
+function createFormRows(container,numOfGrades){
+    for (let i = 1; i <= numOfGrades; i++) {
+        const row = document.createElement("div");
+        row.appendChild(createSubNameInput(i));
+        row.appendChild(createNumOfUnitsInput(i));
+        row.appendChild(createPercentGradeInput(i));
+        container.appendChild(row);
+    }
+}
+
+function createSubNameInput(number){
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = "SubName" + number;
+    input.placeholder = "Subject Name " + number;
+    return input;
+}
+function createNumOfUnitsInput(number){
+    const input = document.createElement("input");
+    input.type = "number";
+    input.id = "NumOfUnits" + number;
+    input.placeholder = "Number of Units " + number;
+    return input;
+}
+function createPercentGradeInput(number){
+    const input = document.createElement("input");
+    input.type = "number";
+    input.id = "PercentGrade" + number;
+    input.placeholder = "Percent Grade " + number;
+    return input;
+}
+
 let subjectName, numUnits, percentGrade;
 let gpaGrade, unitsTimesGPA, overallGPA;
 let totalUnits;
@@ -75,18 +107,12 @@ document.getElementById("myReset").onclick = function(){
 document.getElementById("countForm").addEventListener("submit", function (e){
     e.preventDefault();
 
-    const count = document.getElementById("count").valueAsNumber;
+    const numOfGrades = document.getElementById("count").valueAsNumber;
     const container = document.getElementById("inputs");
     container.innerHTML = ""; 
 
-    for (let i = 1; i <= count; i++) {
-        const input = document.createElement("input");
-        input.type = "number";
-        input.id = "grade" + i;
-        input.placeholder = "Grade " + i;
-        container.appendChild(input);
-        container.appendChild(document.createElement("br"));
-    }
+    createFormRows(container,numOfGrades);
+    
     const button = document.createElement("button");
     button.type="button";
     button.textContent = "Submit";
