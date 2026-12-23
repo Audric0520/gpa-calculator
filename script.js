@@ -83,6 +83,7 @@ function createSubNameInput(number){
     input.placeholder = "Subject Name " + number;
     return input;
 }
+//May merge these 2 functions
 function createNumOfUnitsInput(number){
     const input = document.createElement("input");
     input.type = "number";
@@ -175,6 +176,9 @@ document.getElementById("countForm").addEventListener("submit", function (e){
     console.log(totalUnits);
     console.log(document.getElementById(WEIGHTED_GPA_LABEL + 1).textContent);
     console.log(overallGPA);
+
+    document.getElementById("totalUnits").textContent = "Total Units: " + totalUnits;
+    document.getElementById("overallGPA").textContent = "Overall GPA: " + overallGPA;
     }
 
     container.appendChild(submitButton);
