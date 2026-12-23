@@ -1,3 +1,7 @@
+const SUB_NAME_LABEL = "SubName";
+const NUMOF_UNITS_LABEL = "NumOfUnits";
+const PERCENT_GRADE_LABEL = "PercentGrade";
+
 function getGPASubj(percentGrade){
     let gpaGrade;
     if (percentGrade >= 96) {
@@ -55,21 +59,21 @@ function createFormRows(container,numOfGrades){
 function createSubNameInput(number){
     const input = document.createElement("input");
     input.type = "text";
-    input.id = "SubName" + number;
+    input.id = SUB_NAME_LABEL + number;
     input.placeholder = "Subject Name " + number;
     return input;
 }
 function createNumOfUnitsInput(number){
     const input = document.createElement("input");
     input.type = "number";
-    input.id = "NumOfUnits" + number;
+    input.id = NUMOF_UNITS_LABEL + number;
     input.placeholder = "Number of Units " + number;
     return input;
 }
 function createPercentGradeInput(number){
     const input = document.createElement("input");
     input.type = "number";
-    input.id = "PercentGrade" + number;
+    input.id = PERCENT_GRADE_LABEL + number;
     input.placeholder = "Percent Grade " + number;
     return input;
 }
@@ -93,9 +97,9 @@ function createHeaderRow() {
 
 function createDataRow(i) {
     return createRow([
-        document.getElementById("SubName" + i).value,
-        document.getElementById("NumOfUnits" + i).value,
-        document.getElementById("PercentGrade" + i).value
+        document.getElementById(SUB_NAME_LABEL + i).value,
+        document.getElementById(NUMOF_UNITS_LABEL + i).value,
+        document.getElementById(PERCENT_GRADE_LABEL + i).value
     ]);
 }
 
