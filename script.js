@@ -112,22 +112,24 @@ function createRow(values, backgroundColor = "grey") {
 }
 
 function createHeaderRow() {
-    return createRow(["Subject Name", "Number Of Units", "Percentage Grade"]);
+    return createRow(["Subject Name", "Number Of Units", "Percentage Grade","Grade Point Average","Weighted GPA"]);
 }
 
 function createDataRow(i) {
     return createRow([
         document.getElementById(SUB_NAME_LABEL + i).value,
         document.getElementById(NUMOF_UNITS_LABEL + i).value,
-        document.getElementById(PERCENT_GRADE_LABEL + i).value
+        document.getElementById(PERCENT_GRADE_LABEL + i).value,
+        readValue(GPA_LABEL+i),
+        readValue(WEIGHTED_GPA_LABEL+i)
     ]);
 }
 
 function createTableElement() {
     const table = document.createElement("table");
     table.style.backgroundColor = "blue";
-    table.style.width = "400px";
-    table.style.height = "100px";
+    table.style.width = "800px";
+    table.style.height = "200px";
     return table;
 }
 
@@ -160,13 +162,14 @@ document.getElementById("countForm").addEventListener("submit", function (e){
     submitButton.id="calcBTN";
 
     submitButton.onclick = function(){
-    createDisplayTable(document.getElementById("displayTable"),numOfSubjects);
 
     getGPASubj(numOfSubjects);
     unitsTimesGPAs(numOfSubjects);
 
     const totalUnits = getTotalUnits(numOfSubjects);
     const overallGPA = getOverallGPA(numOfSubjects,totalUnits);
+
+    createDisplayTable(document.getElementById("displayTable"),numOfSubjects);
 
     console.log(document.getElementById(GPA_LABEL + 1).textContent);
     console.log(totalUnits);
