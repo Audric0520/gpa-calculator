@@ -1,80 +1,67 @@
 const SUB_NAME_LABEL = "SubName";
 const NUMOF_UNITS_LABEL = "NumOfUnits";
 const PERCENT_GRADE_LABEL = "PercentGrade";
+const GPA_LABEL = "GPA";
+const WEIGHTED_GPA_LABEL = "WeightedGPA"; 
 
-function getGPASubj(numOfSubjects){
-    const gpaGrades = [];
-    for(let i = 1; i <= numOfSubjects; i++){
-    const gradeInput = document.getElementById(PERCENT_GRADE_LABEL+i);
-
-    if(!gradeInput){
-        continue;
+function storeValue(id, value) {
+    let el = document.getElementById(id);
+    if (!el) {
+        el = document.createElement("span");
+        el.id = id;
+        el.hidden = true;
+        document.getElementById("inputs").appendChild(el);
     }
-
-    const percentGrade = gradeInput.valueAsNumber;
-    let gpaGrade;
-
-    if (percentGrade >= 96) {
-        gpaGrade = 4.00;
-    }
-    else if(percentGrade >=92){
-        gpaGrade = 3.75;
-    }
-    else if(percentGrade >=87){
-        gpaGrade = 3.50;
-    }
-    else if(percentGrade >=82){
-        gpaGrade = 3.25;
-    }
-    else if(percentGrade >=77){
-        gpaGrade = 3.00;
-    }
-    else if(percentGrade >=72){
-        gpaGrade = 2.75;
-    }
-    else if(percentGrade >=68){
-        gpaGrade = 2.50;
-    }
-    else if(percentGrade >=63){
-        gpaGrade = 2.25;
-    }
-    else if(percentGrade >=60){
-        gpaGrade = 2.00;
-    }
-    else{
-        gpaGrade = 0.00;
-    }
-    gpaGrades.push(gpaGrade);
-    }
-    return gpaGrades;
+    el.textContent = value;
 }
-function unitsTimesGPAs(gpaGrades,numOfSubjects){ //TODO currently only calculates for one. Update to make it dynamic
-    const weightedUnits = [];
-    for(let i = 1; i <= numOfSubjects;i++){
-        const unit = document.getElementById(NUMOF_UNITS_LABEL+i);
-        if(!unit){
-            continue
-        }
-        weightedUnits.push(unit.valueAsNumber * gpaGrades[i - 1]);
+
+
+function readValue(id) {
+    return Number(document.getElementById(id).textContent);
+}
+
+function percentToGPA(percentGrade) {
+    if (percentGrade >= 96) return 4.00;
+    if (percentGrade >= 92) return 3.75;
+    if (percentGrade >= 87) return 3.50;
+    if (percentGrade >= 82) return 3.25;
+    if (percentGrade >= 77) return 3.00;
+    if (percentGrade >= 72) return 2.75;
+    if (percentGrade >= 68) return 2.50;
+    if (percentGrade >= 63) return 2.25;
+    if (percentGrade >= 60) return 2.00;
+    return 0.00;
+}
+function getGPASubj(numOfSubjects){
+    for (let i = 1; i <= numOfSubjects; i++) {
+        const gradeInput = document.getElementById(PERCENT_GRADE_LABEL + i);
+        if (!gradeInput) continue;
+
+        storeValue(GPA_LABEL + i, percentToGPA(gradeInput.valueAsNumber));
     }
-    return weightedUnits;
+}
+function unitsTimesGPAs(numOfSubjects){ 
+    for (let i = 1; i <= numOfSubjects; i++) {
+        const unit = document.getElementById(NUMOF_UNITS_LABEL + i);
+        if (!unit) continue;
+
+        storeValue(WEIGHTED_GPA_LABEL + i, unit.valueAsNumber * readValue(GPA_LABEL + i));
+    }
 }
 function getTotalUnits(numOfSubjects){
     let totalUnits = 0;
     for(let i = 1; i <= numOfSubjects;i++){
         const unit = document.getElementById(NUMOF_UNITS_LABEL+i);
-        if(!unit){
-            continue
-        }
-        
+        if(!unit){continue}
         totalUnits += unit.valueAsNumber;
     }
     return totalUnits;
 }
-function getOverallGPA(GPAs,totalUnits){ //TODO currently only calculates for one. Update to make it dynamic
+function getOverallGPA(numOfSubjects, totalUnits) {
     let sum = 0;
-    for(let i = 0; i < GPAs.length;i++){
-        sum += GPAs[i];
+    for (let i = 1; i <= numOfSubjects; i++) {
+        if (!document.getElementById(WEIGHTED_GPA_LABEL + i)) continue;
+        sum += readValue(WEIGHTED_GPA_LABEL + i);
     }
     return sum / totalUnits;
 }
@@ -174,13 +161,16 @@ document.getElementById("countForm").addEventListener("submit", function (e){
 
     submitButton.onclick = function(){
     createDisplayTable(document.getElementById("displayTable"),numOfSubjects);
-    const GPAs = getGPASubj(numOfSubjects);
+
+    getGPASubj(numOfSubjects);
+    unitsTimesGPAs(numOfSubjects);
+
     const totalUnits = getTotalUnits(numOfSubjects);
-    const weightedGPAs = unitsTimesGPAs(GPAs,numOfSubjects);
-    const overallGPA = getOverallGPA(weightedGPAs,totalUnits);
-    console.log(GPAs);
+    const overallGPA = getOverallGPA(numOfSubjects,totalUnits);
+
+    console.log(document.getElementById(GPA_LABEL + 1).textContent);
     console.log(totalUnits);
-    console.log(weightedGPAs);
+    console.log(document.getElementById(WEIGHTED_GPA_LABEL + 1).textContent);
     console.log(overallGPA);
     }
 
