@@ -2,8 +2,18 @@ const SUB_NAME_LABEL = "SubName";
 const NUMOF_UNITS_LABEL = "NumOfUnits";
 const PERCENT_GRADE_LABEL = "PercentGrade";
 
-function getGPASubj(percentGrade){
+function getGPASubj(numOfSubjects){
+    const gpaGrades = [];
+    for(let i = 1; i <= numOfSubjects; i++){
+    const gradeInput = document.getElementById(PERCENT_GRADE_LABEL+i);
+
+    if(!gradeInput){
+        continue;
+    }
+
+    const percentGrade = gradeInput.valueAsNumber;
     let gpaGrade;
+
     if (percentGrade >= 96) {
         gpaGrade = 4.00;
     }
@@ -34,20 +44,43 @@ function getGPASubj(percentGrade){
     else{
         gpaGrade = 0.00;
     }
-    return gpaGrade;
+    gpaGrades.push(gpaGrade);
+    }
+    return gpaGrades;
 }
-function unitsTimesGPAs(gpaGrade,numUnits){ //TODO currently only calculates for one. Update to make it dynamic
-    return gpaGrade * numUnits;
+function unitsTimesGPAs(gpaGrades,numOfSubjects){ //TODO currently only calculates for one. Update to make it dynamic
+    const weightedUnits = [];
+    for(let i = 1; i <= numOfSubjects;i++){
+        const unit = document.getElementById(NUMOF_UNITS_LABEL+i);
+        if(!unit){
+            continue
+        }
+        weightedUnits.push(unit.valueAsNumber * gpaGrades[i - 1]);
+    }
+    return weightedUnits;
 }
-function getTotalUnits(numUnits){//TODO Update so it can get more than one unit value
-    return numUnits;
+function getTotalUnits(numOfSubjects){
+    let totalUnits = 0;
+    for(let i = 1; i <= numOfSubjects;i++){
+        const unit = document.getElementById(NUMOF_UNITS_LABEL+i);
+        if(!unit){
+            continue
+        }
+        
+        totalUnits += unit.valueAsNumber;
+    }
+    return totalUnits;
 }
-function getOverallGPA(gpaGrade,numUnits){ //TODO currently only calculates for one. Update to make it dynamic
-    return gpaGrade / numUnits;
+function getOverallGPA(GPAs,totalUnits){ //TODO currently only calculates for one. Update to make it dynamic
+    let sum = 0;
+    for(let i = 0; i < GPAs.length;i++){
+        sum += GPAs[i];
+    }
+    return sum / totalUnits;
 }
 
-function createFormRows(container,numOfGrades){
-    for (let i = 1; i <= numOfGrades; i++) {
+function createFormRows(container,numOfSubjects){
+    for (let i = 1; i <= numOfSubjects; i++) {
         const row = document.createElement("div");
         row.appendChild(createSubNameInput(i));
         row.appendChild(createNumOfUnitsInput(i));
@@ -128,11 +161,11 @@ function createDisplayTable(container, number) {
 document.getElementById("countForm").addEventListener("submit", function (e){
     e.preventDefault();
 
-    const numOfGrades = document.getElementById("count").valueAsNumber;
+    const numOfSubjects = document.getElementById("subCount").valueAsNumber;
     const container = document.getElementById("inputs");
     container.innerHTML = ""; 
 
-    createFormRows(container,numOfGrades);
+    createFormRows(container,numOfSubjects);
     
     const submitButton = document.createElement("button");
     submitButton.type="button";
@@ -140,7 +173,15 @@ document.getElementById("countForm").addEventListener("submit", function (e){
     submitButton.id="calcBTN";
 
     submitButton.onclick = function(){
-    createDisplayTable(document.getElementById("displayTable"),numOfGrades);
+    createDisplayTable(document.getElementById("displayTable"),numOfSubjects);
+    const GPAs = getGPASubj(numOfSubjects);
+    const totalUnits = getTotalUnits(numOfSubjects);
+    const weightedGPAs = unitsTimesGPAs(GPAs,numOfSubjects);
+    const overallGPA = getOverallGPA(weightedGPAs,totalUnits);
+    console.log(GPAs);
+    console.log(totalUnits);
+    console.log(weightedGPAs);
+    console.log(overallGPA);
     }
 
     container.appendChild(submitButton);
