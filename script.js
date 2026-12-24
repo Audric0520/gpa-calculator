@@ -4,17 +4,22 @@ const PERCENT_GRADE_LABEL = "PercentGrade";
 const GPA_LABEL = "GPA";
 const WEIGHTED_GPA_LABEL = "WeightedGPA"; 
 
-function storeValue(id, value) {
+
+const pointRanges = ["96 - 100", "92 - 95", "87 - 91", "82 - 86", "77 - 81", "72 - 76", "68 - 71", "63 - 67", "60 - 62", "0 - 59"];
+const percentRanges = ["98% - 100%", "95% - 97%", "92% - 94%", "89% - 91%", "86% - 88%", "83% - 85%", "80% - 82%", "77% - 79%", "75% - 76%", "65% - 74%"];
+const gradePointEquivalents = ["4.00", "3.75", "3.50", "3.25", "3.00", "2.75", "2.50", "2.25", "2.00", "0.00"];
+const letterGrades = ["A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D", "F"];
+
+function storeValue(id, value, targetDiv) {
     let el = document.getElementById(id);
     if (!el) {
         el = document.createElement("span");
         el.id = id;
         el.hidden = true;
-        document.getElementById("inputs").appendChild(el);
+        document.getElementById(targetDiv).appendChild(el);
     }
     el.textContent = value;
 }
-
 
 function readValue(id) {
     return Number(document.getElementById(id).textContent);
@@ -32,22 +37,25 @@ function percentToGPA(percentGrade) {
     if (percentGrade >= 60) return 2.00;
     return 0.00;
 }
+
 function getGPASubj(numOfSubjects){
     for (let i = 1; i <= numOfSubjects; i++) {
         const gradeInput = document.getElementById(PERCENT_GRADE_LABEL + i);
         if (!gradeInput) continue;
 
-        storeValue(GPA_LABEL + i, percentToGPA(gradeInput.valueAsNumber));
+        storeValue(GPA_LABEL + i, percentToGPA(gradeInput.valueAsNumber), "inputs");
     }
 }
+
 function unitsTimesGPAs(numOfSubjects){ 
     for (let i = 1; i <= numOfSubjects; i++) {
         const unit = document.getElementById(NUMOF_UNITS_LABEL + i);
         if (!unit) continue;
 
-        storeValue(WEIGHTED_GPA_LABEL + i, unit.valueAsNumber * readValue(GPA_LABEL + i));
+        storeValue(WEIGHTED_GPA_LABEL + i, unit.valueAsNumber * readValue(GPA_LABEL + i),"inputs");
     }
 }
+
 function getTotalUnits(numOfSubjects){
     let totalUnits = 0;
     for(let i = 1; i <= numOfSubjects;i++){
@@ -147,6 +155,29 @@ function createDisplayTable(container, number) {
     container.appendChild(table);
 }
 
+function createRefTable(container,number){
+    container.innerHTML = ""
+
+    const table = createTableElement();
+    table.appendChild(createRow(["Point Ranges","% Ranges", "Grd pt. equiv","Letter Grade"]));
+
+    for(let i = 0; i < number;i++){
+        table.appendChild(createRefRow(i));
+    }
+
+    container.appendChild(table);
+}
+
+function createRefRow(i){
+    return createRow([
+        pointRanges[i],
+        percentRanges[i],
+        gradePointEquivalents[i],
+        letterGrades[i]
+    ]);
+}
+
+createRefTable(document.getElementById("refTable"), pointRanges.length);
 
 document.getElementById("countForm").addEventListener("submit", function (e){
     e.preventDefault();
