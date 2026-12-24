@@ -78,8 +78,8 @@ function createFormRows(container,numOfSubjects){
     for (let i = 1; i <= numOfSubjects; i++) {
         const row = document.createElement("div");
         row.appendChild(createSubNameInput(i));
-        row.appendChild(createNumOfUnitsInput(i));
-        row.appendChild(createPercentGradeInput(i));
+        row.appendChild(createNumberInputs(NUMOF_UNITS_LABEL,"Number of Units ",i));
+        row.appendChild(createNumberInputs(PERCENT_GRADE_LABEL,"Percent Grade ",i));
         container.appendChild(row);
     }
 }
@@ -91,22 +91,13 @@ function createSubNameInput(number){
     input.placeholder = "Subject Name " + number;
     return input;
 }
-//May merge these 2 functions
-function createNumOfUnitsInput(number){
+function createNumberInputs(idLabel, placeholder,number){
     const input = document.createElement("input");
     input.type = "number";
-    input.id = NUMOF_UNITS_LABEL + number;
-    input.placeholder = "Number of Units " + number;
+    input.id = idLabel + number;
+    input.placeholder = placeholder + number;
     return input;
 }
-function createPercentGradeInput(number){
-    const input = document.createElement("input");
-    input.type = "number";
-    input.id = PERCENT_GRADE_LABEL + number;
-    input.placeholder = "Percent Grade " + number;
-    return input;
-}
-
 function createCell(text) {
     const td = document.createElement("td");
     td.textContent = text;
